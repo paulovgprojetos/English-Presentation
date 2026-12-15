@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="An interactive English presentation about streaming platforms: Netflix, YouTube, Spotify and Xbox Game Pass.">
+  <title>Streaming Platforms — English Presentation</title>
+  <link rel="preload" href="assets/audio/netflix-tudum.mp3" as="audio">
+  <link rel="preload" href="assets/audio/sweet-child-o-mine.mp3" as="audio">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <audio id="introAudio" preload="auto" src="assets/audio/netflix-tudum.mp3"></audio>
+  <div class="ambient-noise" aria-hidden="true"></div>
+
+  <main id="app">
+    <!-- COVER: the first screen of the presentation -->
+    <section class="screen cover-screen is-active" id="titleScreen" aria-label="Presentation cover">
+      <header class="cover-header">
+        <img class="cover-lockup streaming-brand-v10" src="assets/branding/streaming-platforms-lockup-v10.webp?v=11" alt="Streaming Platforms">
+        <span class="cover-edition"><i></i> ENGLISH PRESENTATION <b>·</b> SECOND SEMESTER</span>
+      </header>
+
+      <div class="cover-layout">
+        <div class="cover-copy">
+          <p class="cover-kicker">WATCH <span>·</span> LISTEN <span>·</span> PLAY</p>
+          <img class="cover-title-art" src="assets/branding/english-presentation-user.webp" alt="English Presentation"><p class="cover-project-title">STREAMING PLATFORMS</p>
+          <p class="cover-subtitle">How technology changed the way we watch, listen and play.</p>
+          <div class="cover-platform-logos" aria-label="Platforms featured in this presentation">
+            <img src="assets/branding/netflix-wordmark-transparent.png" alt="Netflix">
+            <span class="youtube-logo-lockup"><img src="assets/logos/youtube.webp" alt=""><b>YouTube</b></span>
+            <img src="assets/branding/spotify-wordmark-transparent.png" alt="Spotify">
+            <img src="assets/branding/game-pass-transparent.png" alt="Xbox Game Pass">
+          </div>
+          <button class="start-button" id="titleContinue" type="button">START EXPERIENCE <span>→</span></button>
+          <p class="cover-footnote">A JOURNEY THROUGH DIGITAL ENTERTAINMENT</p>
+        </div>
+
+        <div class="cover-wall" aria-label="A collage of streaming content">
+          <div class="wall-card wall-netflix wall-stranger"><img src="assets/netflix/stranger-things.webp" alt="Stranger Things poster"><span class="wall-brand"><img src="assets/branding/netflix-wordmark-transparent.png" alt="Netflix"></span></div>
+          <div class="wall-card wall-wednesday"><img src="assets/netflix/wednesday.webp" alt="Wednesday poster"><span class="wall-brand"><img src="assets/branding/netflix-wordmark-transparent.png" alt="Netflix"></span></div>
+          <div class="wall-card wall-youtube"><img src="assets/youtube/thumb-marvel.webp" alt="YouTube video thumbnail"><span class="wall-brand"><img src="assets/logos/youtube.webp" alt="YouTube"></span></div>
+          <div class="wall-card wall-spotify"><img src="assets/spotify/jazz-vibes.webp" alt="Spotify Jazz Vibes playlist"><span class="wall-brand"><img src="assets/branding/spotify-wordmark-transparent.png" alt="Spotify"></span></div>
+          <div class="wall-card wall-xbox"><img src="assets/xbox/forza-horizon-5.webp" alt="Forza Horizon 5 game cover"><span class="wall-brand"><img src="assets/branding/game-pass-transparent.png" alt="Xbox Game Pass"></span></div>
+          <div class="wall-card wall-squid"><img src="assets/netflix/squid-game.webp" alt="Squid Game poster"></div>
+          <div class="wall-glow" aria-hidden="true"></div>
+        </div>
+      </div>
+      <footer class="cover-footer"><span>ONE SCREEN. MANY WORLDS.</span><span>CLICK TO ENTER <b>↗</b></span></footer>
+    </section>
+
+    <!-- PROFILE SELECTOR -->
+    <section class="screen profile-screen" id="profileScreen" aria-label="Presenter selection" aria-hidden="true">
+      <header class="profile-header">
+        <img src="assets/branding/netflix-wordmark-transparent.png" alt="Netflix" class="profile-netflix-logo">
+        <button class="quiet-button" id="backToCover" type="button">← BACK</button>
+      </header>
+      <div class="profile-stage">
+        <h2>Who's presenting?</h2>
+        <p>Choose a profile to enter the presentation.</p>
+        <div class="profile-grid">
+          <button class="profile-card" type="button" data-profile="Paulo">
+            <span class="profile-avatar"><img src="assets/profile/paulo-avatar.webp" alt="Illustrated portrait of Paulo"></span>
+            <span class="profile-name">Paulo</span>
+          </button>
+          <button class="profile-card" type="button" data-profile="Guest 1">
+            <span class="profile-avatar"><img src="assets/profile/guest-one.svg" alt="Guest profile"></span>
+            <span class="profile-name">Guest 1</span>
+          </button>
+          <button class="profile-card" type="button" data-profile="Guest 2">
+            <span class="profile-avatar"><img src="assets/profile/guest-two.svg" alt="Guest profile"></span>
+            <span class="profile-name">Guest 2</span>
+          </button>
+          <button class="profile-card" type="button" data-profile="Kids">
+            <span class="profile-avatar"><img src="assets/profile/kids.svg" alt="Kids profile"></span>
+            <span class="profile-name">Kids</span>
+          </button>
+        </div>
+        <span class="profile-hint">SELECT A PROFILE</span>
+      </div>
+    </section>
+
+    <!-- CHAPTER MENU -->
+    <section class="screen menu-screen" id="menuScreen" aria-label="Chapter menu" aria-hidden="true">
+      <header class="menu-header">
+        <img src="assets/branding/streaming-platforms-lockup-v10.webp?v=11" alt="Streaming Platforms" class="menu-lockup streaming-brand-v10">
+        <nav class="menu-nav" aria-label="Main navigation">
+          <a href="#chapters" class="active">Home</a>
+          <a href="#platforms">Platforms</a>
+          <a href="#ranking-preview">Audience data</a>
+        </nav>
+        <div class="menu-user"><img src="assets/profile/paulo-avatar.webp" alt=""><span>PAULO</span></div>
+      </header>
+
+      <div class="menu-main" id="chapters">
+        <div class="menu-welcome">
+          <div>
+            <p class="menu-eyebrow"><span></span> YOUR STREAMING GUIDE</p>
+            <h2>Welcome, <em>Paulo.</em></h2>
+            <p>Explore how streaming changed the way we watch, listen and play.</p>
+          </div>
+          <div class="menu-platform-rail" id="platforms">
+            <img src="assets/branding/netflix-wordmark-transparent.png" alt="Netflix">
+            <span class="youtube-logo-lockup"><img src="assets/logos/youtube.webp" alt=""><b>YouTube</b></span>
+            <img src="assets/branding/spotify-wordmark-transparent.png" alt="Spotify">
+            <img src="assets/branding/game-pass-transparent.png" alt="Xbox Game Pass">
+          </div>
+        </div>
+
+        <section class="ranking-preview" id="ranking-preview">
+          <div class="ranking-preview-copy">
+            <p class="menu-eyebrow">AUGUST 2026 · NIELSEN</p>
+            <h3>What are people watching?</h3>
+            <p>YouTube and Netflix lead this snapshot of U.S. TV viewing. Explore the data and its limits.</p>
+            <button class="secondary-button" type="button" data-open-chapter="7">EXPLORE THE RANKING ↗</button>
+          </div>
+          <div class="ranking-mini-bars" id="miniRanking" aria-label="Streaming share of United States television viewing"></div>
+        </section>
+
+        <div class="chapter-heading-row">
+          <div><p class="menu-eyebrow">THE PRESENTATION</p><h3>Choose a chapter</h3></div>
+          <span>09 CHAPTERS <i></i> INTERACTIVE PRESENTATION</span>
+        </div>
+        <div class="chapter-grid" id="chapterGrid"></div>
+        <div class="menu-closing-line"><span>WATCH.</span><span>LISTEN.</span><span>PLAY.</span><i></i><small>Streaming is everywhere.</small></div>
+      </div>
+      <footer class="menu-footer"><span>ENGLISH PRESENTATION · SECOND SEMESTER</span><span>PRESENTED BY PAULO</span></footer>
+    </section>
+
+    <!-- CHAPTER CONTENT; individual sections recreate each platform's visual language -->
+    <section class="screen chapter-screen" id="chapterScreen" aria-label="Presentation chapter" aria-hidden="true">
+      <header class="chapter-topbar">
+        <button class="back-menu-button" id="backToMenu" type="button">← <span>CHAPTER MENU</span></button>
+        <div class="chapter-brand" id="chapterBrand"></div>
+        <span class="chapter-counter" id="chapterCounter">01 / 09</span>
+      </header>
+      <div class="chapter-content" id="chapterContent"></div>
+      <footer class="chapter-nav">
+        <button class="chapter-nav-button" id="previousChapter" type="button">← Previous</button>
+        <div class="chapter-progress" id="chapterProgress" aria-label="Chapter progress"></div>
+        <button class="chapter-nav-button next" id="nextChapter" type="button">Next chapter →</button>
+      </footer>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
